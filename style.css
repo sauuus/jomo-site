@@ -4,10 +4,11 @@ body {
   background: linear-gradient(to bottom, #ffe6f0, #ffffff);
   scroll-behavior: smooth;
 }
+
 .logo {
-  width: 70px; 
-  height: 70px; 
-  object-fit: contain; 
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
   opacity: 0.5;
 }
 
@@ -163,6 +164,7 @@ button:hover {
   z-index: 2;
   transition: opacity 1.2s ease;
 }
+
 /* Canvas fades out on win */
 #gameCanvas.hide {
   opacity: 0;
@@ -177,7 +179,8 @@ button:hover {
   width: 400px;
   height: 300px;
   border-radius: 10px;
-  background-image: url("./breakmywalls.jpg"); /* replace with your image */
+  background-image: url("./breakmywalls.jpg");
+  /* replace with your image */
   background-size: cover;
   background-position: center;
   opacity: 0;
@@ -212,11 +215,6 @@ button:hover {
 /* When he loses */
 .lose-bg.show {
   opacity: 1;
-}
-
-#loveNumber {
-  font-size: 40px;
-  color: #ff4d6d;
 }
 
 
@@ -254,16 +252,84 @@ button:hover {
   margin-top: 20px;
   font-size: 22px;
   color: #c7773b;
+  margin-bottom: 5px;
 }
 
-/* Dancing animation */
-.dance {
-  font-size: 60px;
+.result-card {
+  background: white;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.love-section {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+
+.love-image {
+  max-width: 100%;       /* fill the container width */
+  height: 250px;     /* fixed height */
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #ffe0ea;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4d6d, #ff85a2);
+  border-radius: 20px;
+  transition: width 0.5s ease-in-out;
+}
+
+#lovePercent {
+  font-weight: bold;
+  color: #c7773b;
+  font-size: 18px;
+}
+
+#restartBtn {
   margin-top: 20px;
-  animation: danceMove 0.5s infinite alternate;
+  padding: 10px 20px;
+  border: none;
+  background: #75542ca3;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-@keyframes danceMove {
-  from { transform: rotate(-10deg) scale(1); }
-  to { transform: rotate(10deg) scale(1.1); }
+#restartBtn:hover {
+  background: #e3b589;
+}
+
+
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px; /* adjust as needed */
+  margin: 20px auto 0 auto; /* center below the message */
+  overflow: hidden;
+  border-radius: 10px; /* optional rounded corners */
+}
+
+.slide {
+  width: 100%;
+  height: 300px; /* fixed height */
+  object-fit: cover; /* zoom in effect */
+  display: none;    /* hide all images initially */
 }

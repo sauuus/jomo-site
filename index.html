@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>In case you missed me ❤️</title>
+  <title>IncaseYouMissedMe❤️</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -59,11 +59,11 @@
     </div>
 
     <p id="gameMessage"></p>
-<a href="#" id="tryAgainLink" style="display:none; color:#ff4d6d; font-weight:bold;">Try Again ❤️</a>
+    <a href="#" id="tryAgainLink" style="display:none; color:#ff4d6d; font-weight:bold;">Try Again ❤️</a>
 
   </section>
 
-
+  <!-- #qna -->
   <section id="qna">
     <h2>Compatibility Test 💕</h2>
     <p>Let’s see how well you know us 😌</p>
@@ -75,10 +75,21 @@
     </div>
 
     <div id="resultBox" style="display:none;">
-      <h3 id="resultText"></h3>
-      <div id="danceAnimation" class="dance" style="display:none;">💃🕺</div>
-      <button id="restartBtn">Restart Test</button>
+      <div class="result-card">
+        <h3 id="resultText"></h3>
+
+        <div class="love-section">
+        <img id="loveImage" src="" alt="Love Result" class="love-image">
+          <p>Love Compatibility</p>
+          <div class="progress-bar">
+            <div id="loveFill" class="progress-fill"></div>
+          </div>
+          <p id="lovePercent"></p>
+        </div>
+        <button id="restartBtn">Restart Test</button>
+      </div>
     </div>
+
 
 
   </section>
@@ -96,6 +107,15 @@
   <!-- Final Section -->
   <section id="final">
     <h2>Final Message</h2>
+     <div id="slideshow" class="slideshow-container">
+    <img src="slideshow/first.jpg" class="slide" alt="Slide 1">
+    <img src="slideshow/second.jpg" class="slide" alt="Slide 2">
+    <img src="slideshow/third.jpg" class="slide" alt="Slide 3">
+    <img src="slideshow/forth.jpg" class="slide" alt="Slide 4">
+    <img src="slideshow/fifth.jpg" class="slide" alt="Slide 5">
+    <img src="slideshow/sixth.jpg" class="slide" alt="Slide 6">
+    <img src="slideshow/seventh.jpg" class="slide" alt="Slide 7">
+  </div>
     <p id="finalText">You mean the world to me ❤️</p>
   </section>
 

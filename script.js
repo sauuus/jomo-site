@@ -53,13 +53,13 @@ function initGame() {
 }
 
 // Event listener for Try Again link
-tryAgainLink.addEventListener("click", function(e) {
+tryAgainLink.addEventListener("click", function (e) {
   e.preventDefault(); // prevent page jump
   initGame();
 });
 
 // Mouse movement for paddle
-canvas.addEventListener("mousemove", function(e) {
+canvas.addEventListener("mousemove", function (e) {
   const rect = canvas.getBoundingClientRect();
   let relativeX = e.clientX - rect.left;
   if (relativeX > 0 && relativeX < canvas.width) {
@@ -71,10 +71,10 @@ canvas.addEventListener("mousemove", function(e) {
 function drawBall() {
   ctx.beginPath();
   ctx.moveTo(x, y);
-  ctx.bezierCurveTo(x, y - ballRadius/2, x - ballRadius, y - ballRadius/2, x - ballRadius, y);
-  ctx.bezierCurveTo(x - ballRadius, y + ballRadius/2, x, y + ballRadius, x, y + ballRadius * 1.5);
-  ctx.bezierCurveTo(x, y + ballRadius, x + ballRadius, y + ballRadius/2, x + ballRadius, y);
-  ctx.bezierCurveTo(x + ballRadius, y - ballRadius/2, x, y - ballRadius/2, x, y);
+  ctx.bezierCurveTo(x, y - ballRadius / 2, x - ballRadius, y - ballRadius / 2, x - ballRadius, y);
+  ctx.bezierCurveTo(x - ballRadius, y + ballRadius / 2, x, y + ballRadius, x, y + ballRadius * 1.5);
+  ctx.bezierCurveTo(x, y + ballRadius, x + ballRadius, y + ballRadius / 2, x + ballRadius, y);
+  ctx.bezierCurveTo(x + ballRadius, y - ballRadius / 2, x, y - ballRadius / 2, x, y);
   ctx.fillStyle = "#ff4d6d";
   ctx.fill();
 }
@@ -118,8 +118,8 @@ function collisionDetection() {
         if (score === brickRowCount * brickColumnCount) {
           gameWon = true;
           gameMessage.textContent = "You broke through all my walls ❤️";
-          
-document.getElementById("winBackground").classList.add("show");        
+
+          document.getElementById("winBackground").classList.add("show");
         }
       }
     }
@@ -166,7 +166,9 @@ const reasons = [
   "You always listen to my rants",
   "You make normal days special",
   "You’re my safe place",
+  "You’re my ATM",
   "You give the best hugs",
+  "You have big d",
   "You exist"
 ];
 
@@ -180,27 +182,60 @@ reasonBtn.onclick = () => {
 
 
 // Compatibility Test
+const loveFill = document.getElementById("loveFill");
+const lovePercent = document.getElementById("lovePercent");
+const loveImage = document.getElementById("loveImage");
 
 const quizData = [
   {
     question: "Who said 'I love you' first?",
-    answers: ["You", "Me", "At the same time"],
-    correct: 0
+    answers: ["Joyu", "Sau"],
+    correct: 1
   },
   {
-    question: "What is our favorite thing to do together?",
-    answers: ["Eat", "Talk nonsense", "Watch shows", "All of the above"],
-    correct: 3
+    question: "What is your idea of an ideal date?",
+    answers: ["Dinner Date", "Gym + Burger Lunch", "Night Stay", "Movie"],
+    correct: 2
   },
   {
     question: "Who is more dramatic?",
-    answers: ["You", "Me", "Both equally chaotic"],
+    answers: ["JO", "Sau", "Both equally chaotic"],
     correct: 2
   },
   {
-    question: "Who loves the other more?",
-    answers: ["You", "Me", "Impossible to measure"],
-    correct: 2
+    question: "Burger or MOMO?",
+    answers: ["Burger", "MOMO"],
+    correct: 0
+  },
+  {
+    question: "Trying out a new restaurant or cooking a meal together at home?",
+    answers: ["New Restaurant", "Cooking"],
+    correct: 1
+  },
+  {
+    question: "Do you believe in love at first sight",
+    answers: ["Yes", "NO"],
+    correct: 1
+  },
+  {
+    question: "If you have to choose, would you rather go to past or to the future?",
+    answers: ["Past", "Future"],
+    correct: 1
+  },
+  {
+    question: "What’s the sexiest outfit I’ve ever worn",
+    answers: ["Naked always", "Black Dress Gifted", "Any other outfit"],
+    correct: 0
+  },
+  {
+    question: "Do you see yourself more as a “stay rooted” or “keep moving” kind of person??",
+    answers: ["Stay", "Moving"],
+    correct: 1
+  },
+  {
+    question: "If you have to choose between listening to Taylor Swift whole day or watching rom -com only for 1 year?",
+    answers: ["Taylor Swift", "Rom-com"],
+    correct: 0
   }
 ];
 
@@ -212,7 +247,6 @@ const answersBox = document.getElementById("answersBox");
 const nextBtn = document.getElementById("nextBtn");
 const resultBox = document.getElementById("resultBox");
 const resultText = document.getElementById("resultText");
-const danceAnimation = document.getElementById("danceAnimation");
 
 function loadQuestion() {
   const q = quizData[currentQuestion];
@@ -249,15 +283,37 @@ function showResults() {
   document.getElementById("quizContainer").style.display = "none";
   resultBox.style.display = "block";
 
-  if (quizScore === quizData.length) {
+  const percentage = Math.round((quizScore / quizData.length) * 100);
+
+  resultText.textContent =
+    "You got " + quizScore + " out of " + quizData.length + " correct 😌";
+
+  lovePercent.textContent = percentage + "% Love Match 💕";
+  loveFill.style.width = percentage + "%";
+// IMAGE CONDITIONS
+
+  if (quizScore === 0) {
+    loveImage.src = "images/zero.jpg";
+  }
+  else if (quizScore > 0 && quizScore < 5) {
+    loveImage.src = "images/k.jpg";
+  }
+  else if (quizScore === 5) {
+    loveImage.src = "images/fifty.jpg";
+  }
+  else if (quizScore > 5 && quizScore < quizData.length) {
+    loveImage.src = "images/seventy.jpg";
+  }
+  else if (quizScore === quizData.length) {
+    loveImage.src = "images/hundred.jpg";
     resultText.textContent = "100% Compatible 💕 You know us perfectly!";
-    danceAnimation.style.display = "block";
-  } else {
-    resultText.textContent =
-      "You got " + quizScore + " out of " + quizData.length +
-      " correct 😌 Still cute though.";
+  }
+  else {
+    // fallback (like 80%, 90%, etc)
+    loveImage.src = "images/k.jpg";
   }
 }
+
 
 const restartBtn = document.getElementById("restartBtn");
 
@@ -268,7 +324,6 @@ restartBtn.onclick = function () {
 
   // Hide result
   resultBox.style.display = "none";
-  danceAnimation.style.display = "none";
 
   // Show quiz again
   document.getElementById("quizContainer").style.display = "block";
@@ -279,3 +334,20 @@ restartBtn.onclick = function () {
 
 
 loadQuestion();
+
+
+
+let slideIndex = 0;
+const slides = document.querySelectorAll("#slideshow .slide");
+
+function showSlides() {
+  slides.forEach((slide) => (slide.style.display = "none")); // hide all
+  slideIndex++;
+  if (slideIndex > slides.length) slideIndex = 1;
+  slides[slideIndex - 1].style.display = "block"; // show current slide
+  setTimeout(showSlides, 3000); // change every 3 seconds
+}
+
+// Start slideshow
+showSlides();
+
