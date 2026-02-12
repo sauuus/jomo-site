@@ -1,32 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <title>For My Valentine ❤️</title>
+  <title>In case you missed me ❤️</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<h1>Hi my love ❤️</h1>
-<p>I made something for you…</p>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <!-- <span class="logo">❤️</span> -->
+      <a href="#home">
+        <img src="cute.jpg" alt="Logo" class="logo">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#game">Love Game</a></li>
+        <li><a href="#qna">Compatibility Test</a></li>
+        <li><a href="#reasons">Reasons</a></li>
+        <li><a href="#final">Final</a></li>
+      </ul>
+    </div>
+  </nav>
 
-<section id="game">
-  <h2>Love Counter Game</h2>
-  <p id="loveNumber">0</p>
-  <button id="loveBtn">Click to see how much I love you</button>
-</section>
+  <!-- Dashboard / Home -->
+  <section id="home" class="dashboard">
+    <div class="card">
+      <div class="love-gif">
+        <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="cute love gif">
+      </div>
 
-<section id="reasons">
-  <h2>Reasons I Love You</h2>
-  <p id="reasonText">Click the button</p>
-  <button id="reasonBtn">Click for a reason</button>
-</section>
+      <h1>HALLO BABI 🤍</h1>
 
-<section id="final">
-  <h2>Final Message</h2>
-  <p id="finalText">You mean the world to me ❤️</p>
-</section>
+      <p class="love-note">
+        While you were busy with all your work, I made something to try and bring back that little dimple that makes
+        your eyes shine.<br><br>
+        I hope you visit this page whenever you miss me… or miss us. <br><br>
+        <b>PS: Chumma for looking extra SNACK today 😚 Hehe 🥹💕</b>
+      </p>
 
-<script src="script.js"></script>
+      <a href="#game" class="start-btn">Enter Our World ✨</a>
+    </div>
+  </section>
+
+
+  <!-- Game Section -->
+  <section id="game">
+    <h2>Break My Walls ❤️</h2>
+    <p>Move your mouse and protect the heart.</p>
+
+    <div class="game-wrapper">
+      <div id="winBackground" class="win-bg"></div>
+      <div id="loseBackground" class="lose-bg"></div>
+      <canvas id="gameCanvas" width="400" height="300"></canvas>
+    </div>
+
+    <p id="gameMessage"></p>
+<a href="#" id="tryAgainLink" style="display:none; color:#ff4d6d; font-weight:bold;">Try Again ❤️</a>
+
+  </section>
+
+
+  <section id="qna">
+    <h2>Compatibility Test 💕</h2>
+    <p>Let’s see how well you know us 😌</p>
+
+    <div id="quizContainer">
+      <div id="questionBox"></div>
+      <div id="answersBox"></div>
+      <button id="nextBtn" style="display:none;">Next</button>
+    </div>
+
+    <div id="resultBox" style="display:none;">
+      <h3 id="resultText"></h3>
+      <div id="danceAnimation" class="dance" style="display:none;">💃🕺</div>
+      <button id="restartBtn">Restart Test</button>
+    </div>
+
+
+  </section>
+
+
+
+
+  <!-- Reasons Section -->
+  <section id="reasons">
+    <h2>Reasons I Love You</h2>
+    <p id="reasonText">Click the button</p>
+    <button id="reasonBtn">Click for a reason</button>
+  </section>
+
+  <!-- Final Section -->
+  <section id="final">
+    <h2>Final Message</h2>
+    <p id="finalText">You mean the world to me ❤️</p>
+  </section>
+
+  <script src="script.js"></script>
 </body>
+
 </html>
